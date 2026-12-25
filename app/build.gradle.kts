@@ -37,4 +37,7 @@ dependencies {
     implementation(libs.material)
     implementation(libs.activity.ktx)
     implementation(libs.constraintlayout)
+
+    // JUnit is used for the Leaderboard unit test in app/src/test.
+    testImplementation(libs.junit)
 }
