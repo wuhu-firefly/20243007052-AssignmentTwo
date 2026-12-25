@@ -78,19 +78,15 @@ the five kept ones is not added.
 
 ## Commit history
 
-Each part of the assignment is a separate commit:
+The history is split by part of the specification, with one commit per screen, per group of
+classes and per fix, for example:
 
-1. Project skeleton, theme, launcher icon and supplied artwork
-2. `MainActivity` screen
-3. `GameActivity` screen
-4. `PlayerActivity` screen
-5. `LeaderboardActivity` screen
-6. MainActivity navigation
-7. `Mole` and `GameLogic`
-8. `GameActivity` game play
-9. `Player` and `PlayerActivity` score entry
-10. `Leaderboard` and `LeaderboardActivity` scores
-11. README and emulator screenshots
-12. Keyboard handling on `PlayerActivity`
-13. `Leaderboard` unit tests
-14. Gradle wrapper checksum note
+- `Part A: create the Gradle project, theme, launcher icon and supplied artwork`
+- `Part B: lay out the MainActivity / GameActivity / PlayerActivity / LeaderboardActivity screens`
+- `Part C: navigate from MainActivity to the game and the leaderboard`
+- `Part C: close the keyboard when the player finishes typing their name`
+- `Part D: model the mole holes and the game rules` / `run the game from GameActivity`
+- `Part D: collect the player name and avatar for a score` / `keep and display the top five scores`
+- `Part I: document the app and add emulator screenshots` / `unit test the leaderboard's five score limit`
+
+Run `git log --oneline` for the full list.
