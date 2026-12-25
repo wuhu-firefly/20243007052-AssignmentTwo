@@ -63,11 +63,18 @@ All four screenshots were taken on the Pixel 5 emulator (API 36) running the deb
 From the command line:
 
 ```bash
-./gradlew assembleDebug
+./gradlew assembleDebug     # build the app
+./gradlew testDebugUnitTest # run the Leaderboard unit tests
 ```
 
 `local.properties` is not committed, so Android Studio / Gradle will create it with your own
 SDK path on first sync.
+
+## Tests
+
+`LeaderboardTest` checks the three leaderboard rules: the list never grows past five
+entries, entries are ordered from the highest score down, and a score that is worse than
+the five kept ones is not added.
 
 ## Commit history
 
@@ -84,3 +91,6 @@ Each part of the assignment is a separate commit:
 9. `Player` and `PlayerActivity` score entry
 10. `Leaderboard` and `LeaderboardActivity` scores
 11. README and emulator screenshots
+12. Keyboard handling on `PlayerActivity`
+13. `Leaderboard` unit tests
+14. Gradle wrapper checksum note
