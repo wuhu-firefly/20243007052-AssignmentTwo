@@ -33,8 +33,7 @@
         <activity
             android:name=".PlayerActivity"
             android:exported="false"
-            android:noHistory="true"
-            android:windowSoftInputMode="adjustResize" />
+            android:noHistory="true" />
 
         <!-- Top five scores. -->
         <activity

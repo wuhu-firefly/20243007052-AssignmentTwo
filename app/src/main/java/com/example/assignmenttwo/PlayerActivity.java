@@ -1,9 +1,13 @@
 package com.example.assignmenttwo;
 
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.view.KeyEvent;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.RadioGroup;
 import android.widget.TextView;
@@ -45,6 +49,28 @@ public class PlayerActivity extends AppCompatActivity {
         tv_playerscore.setText(getString(R.string.score_format, finalScore));
 
         leaderboardInstance = Leaderboard.getInstance();
+
+        // The keyboard covers the Submit button, so pressing Enter hides it again.
+        et_playername.setOnEditorActionListener((view, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE
+                    || (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER
+                    && event.getAction() == KeyEvent.ACTION_DOWN)) {
+                hideKeyboard(view);
+                return true;
+            }
+            return false;
+        });
+    }
+
+    /**
+     * Closes the on-screen keyboard so the Submit button can be seen again.
+     *
+     * @param view any view in the current window
+     */
+    private void hideKeyboard(View view) {
+        InputMethodManager keyboard =
+                (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+        keyboard.hideSoftInputFromWindow(view.getWindowToken(), 0);
     }
 
     /**
